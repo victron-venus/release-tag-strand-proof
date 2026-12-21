@@ -10,7 +10,7 @@ permissions:
 jobs:
   ci:
     name: CI
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/runner-ladder.yml@e8b0536b182b59bd2fda23bfc835dbca098755fd
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/runner-ladder.yml@7f53a82295ab38c0f95810c0244df6c2bff11050
     with:
       gate-name: CI
       python-version: '3.12.13'
