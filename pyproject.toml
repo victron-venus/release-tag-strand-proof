@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dbus-tasmota-pv"
+version = "0.0.0+state"
+requires-python = ">=3.12,<3.13"
+dependencies = ["paho-mqtt>=2.1.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2.0", "pytest-cov>=7.1.0", "ruff>=0.17.3"]
+
+[tool.setuptools]
+py-modules = ["dbus-tasmota-pv", "tasmota_settings"]
+
+[tool.pylint.messages_control]
+ignore-paths = ["^.venv/"]
+disable = [
+    "E0401",  # Unable to import (Venus OS specific libs not in venv)
+    "C0103",  # Invalid name (legacy naming conventions)
+    "C0301",  # Line too long
+    "W1203",  # f-string logging (style preference)
+    "R0902",  # Too many instance attributes
+    "R0903",  # Too few public methods
+    "R0914",  # Too many local variables
+    "R0913",  # Too many arguments (paho v2 callback signatures are fixed)
+    "R0915",  # Too many statements
+    "C0116",  # Missing function docstring
+    "C0413",  # Wrong import position
+    "W0718",  # Catching general Exception
+    "W0613",  # Unused argument
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+ignore = [
+    "E722",  # Do not use bare except
+    "F841",  # Local variable assigned but never used
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# The vendored release engine is generated from venus-os-ci-toolkit and is
+# exercised by its own suite in the release-contracts job; measuring it here
+# would report the toolkit's coverage under this package's name. Everything
+# below is reached from tests/test_package.py's version assertion.
+[tool.coverage.run]
+omit = [
+  "scripts/async_process.py",
+  "scripts/release_control.py",
+  "scripts/version_plan.py",
+]
+
+# Install wheel-only build tools before building the local package without build isolation.
+[dependency-groups]
+build = ["build==1.6.1", "setuptools==84.2.1", "wheel==0.48.0"]

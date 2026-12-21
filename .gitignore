@@ -1,0 +1,33 @@
+.venv/
+commit.txt
+release.txt
+logs
+__pycache__/
+config.local.json
+*.backup
+.DS_Store
+
+# Local validation and candidate packaging
+.venv-ci/
+release-dist/
+bandit-results.json
+
+# Local coverage data
+.coverage
+.coverage.*
+# Frozen release overlays and final build staging
+.release-plan.json
+.release-inputs.json
+release-assets/
+
+# Local Python build metadata
+*.egg-info/
+
+# Isolated RC fuzz runtime and local diagnostic inputs
+.fuzz-venv/
+crash-*
+timeout-*
+oom-*
+A*S.md
+
+AGENTS.md
